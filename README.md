@@ -17,7 +17,8 @@ The icon tells you what the audio path is doing:
 - **Left click** opens or focuses the Recurve window.
 - **Right click** switches between corrected and direct output, remembering the
   hardware sink you came from.
-- **Middle click** refreshes the state.
+- **Middle click** opens an output picker: choose any hardware output (USB DAC,
+  speakers, HDMI, Bluetooth) for Recurve to feed. The current one is ticked.
 
 ## Requirements
 
@@ -25,11 +26,13 @@ The icon tells you what the audio path is doing:
   `recurve-engine.service` running. The widget reads the live sink and
   `~/.config/recurve/state.json`; without Recurve it still installs, but stays
   dim and does nothing.
-- Omarchy's shell (`omarchy-shell`), `pipewire-pulse` (`pactl`) and `hyprctl`
-  for focusing the app window.
+- Omarchy's shell (`omarchy-shell`), `pipewire-pulse` (`pactl`), `pw-link`
+  and `hyprctl` for focusing the app window.
 
-The widget runs no network code. Its only side effect is switching the default
-output when you right-click.
+The widget bundles its own routing helper at `bin/recurve-output`, so nothing
+needs to be installed on `PATH`. It also uses the helper installed by the
+Recurve app (`/usr/bin/recurve-output`) when present. It runs no network code.
+Its only side effect is moving the default output or Recurve's output link.
 
 ## Install
 
